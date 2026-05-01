@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sebastián Ucedo v3.3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050508;
+            --card: #12121b;
+            --red: #ff0044;
+            --purple: #7a00ff;
+            --green: #00ff88;
+            --blue: #0088ff;
+            --grad: linear-gradient(90deg, #ff0044, #7a00ff);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Rajdhani', sans-serif; background: var(--bg); color: white; padding: 10px; }
+
+        .app { max-width: 100%; margin: 0 auto; }
+
+        /* Header Compacto */
+        .header {
+            background: var(--card);
+            padding: 20px 10px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 10px 10px 20px #000;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Inputs en Columnas Estrechas */
+        .grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        .panel { background: var(--card); padding: 15px 10px; border-radius: 20px; box-shadow: 5px 5px 15px #000; }
+        .panel h2 { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; text-align: center; margin-bottom: 15px; }
+        
+        .input-box {
+            background: #000;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            color: var(--green);
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: inset 3px 3px 8px #000;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 20px;
+            background: var(--grad);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1rem;
+            box-shadow: 0 8px 15px rgba(122,0,255,0.3);
+            margin-bottom: 25px;
+        }
+
+        /* Resultados y Círculos */
+        .res-box { display: none; animation: fadeIn 0.4s ease; }
+        .card { background: var(--card); padding: 15px; border-radius: 20px; margin-bottom: 15px; box-shadow: 5px 5px 15px #000; }
+        .card h3 { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #888; text-align: center; margin-bottom: 20px; }
+
+        .circle-row { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px; }
+        .circle-item { text-align: center; width: 85px; }
+
+        .circle-3d {
+            width: 80px; height: 80px;
+            background: var(--card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 6px 6px 12px #000, -3px -3px 8px rgba(255,255,255,0.02);
+            position: relative;
+            margin: 0 auto 8px;
+        }
+
+        svg { width: 80px; height: 80px; transform: rotate(-90deg); position: absolute; }
+        circle { fill: none; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 226; stroke-dashoffset: 226; transition: 1s; }
+        .ring-bg { stroke: rgba(255,255,255,0.05); }
+
+        .perc-text { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 900; }
+        .label-text { font-size: 0.65rem; font-weight: bold; color: #666; }
+
+        /* IA y Recomendación */
+        .ia-card { border: 1px solid var(--red); background: linear-gradient(145deg, #12121b, #1a0a1a); }
+        .ia-msg { color: #ccc; font-size: 0.9rem; line-height: 1.4; margin-bottom: 15px; }
+        .best-bet { 
+            background: var(--green); color: #000; padding: 15px; border-radius: 12px; 
+            text-align: center; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1rem;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <div class="header">
+        <h1>SEBASTIÁN UCEDO</h1>
+    </div>
+
+    <div class="grid-inputs">
+        <div class="panel">
+            <h2 style="color:var(--red)">LOCAL</h2>
+            <input type="number" id="lPJ" class="input-box" placeholder="PJ">
+            <input type="number" id="lGF" class="input-box" placeholder="GF">
+            <input type="number" id="lGC" class="input-box" placeholder="GC">
+        </div>
+        <div class="panel">
+            <h2 style="color:var(--purple)">VISITA</h2>
+            <input type="number" id="vPJ" class="input-box" placeholder="PJ">
+            <input type="number" id="vGF" class="input-box" placeholder="GF">
+            <input type="number" id="vGC" class="input-box" placeholder="GC">
+        </div>
+    </div>
+
+    <button class="btn" onclick="calcular()">⚡ ANALIZAR PARTIDO</button>
+
+    <div id="res" class="res-box">
+        <div class="card">
+            <h3>PROBABILIDADES 1X2</h3>
+            <div class="circle-row" id="row1x2"></div>
+        </div>
+
+        <div class="card">
+            <h3>MERCADO GOLES 2.5</h3>
+            <div class="circle-row" id="rowGoles"></div>
+        </div>
+
+        <div class="card">
+            <h3>AMBOS MARCAN (BTTS)</h3>
+            <div class="circle-row" id="rowBTTS"></div>
+        </div>
+
+        <div class="card ia-card">
+            <h3 style="color:var(--red)">🤖 ANÁLISIS IA UCEDO</h3>
+            <div id="iaTxt" class="ia-msg"></div>
+            <div id="iaBet" class="best-bet"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function pois(l, k) { return (Math.exp(-l) * Math.pow(l, k)) / f(k); }
+    function f(n) { let r = 1; for(let i=2; i<=n; i++) r *= i; return r; }
+
+    function draw(val, label, col) {
+        const off = 226 - (226 * val / 100);
+        return `
+            <div class="circle-item">
+                <div class="circle-3d">
+                    <svg><circle class="ring-bg" cx="40" cy="40" r="36"></circle>
+                    <circle cx="40" cy="40" r="36" stroke="${col}" style="stroke-dashoffset:${off}"></circle></svg>
+                    <div class="perc-text" style="color:${col}">${val.toFixed(0)}%</div>
+                </div>
+                <div class="label-text">${label}</div>
+            </div>`;
+    }
+
+    function calcular() {
+        const lpj = parseFloat(document.getElementById('lPJ').value) || 1;
+        const lgf = parseFloat(document.getElementById('lGF').value) || 0;
+        const lgc = parseFloat(document.getElementById('lGC').value) || 0;
+        const vpj = parseFloat(document.getElementById('vPJ').value) || 1;
+        const vgf = parseFloat(document.getElementById('vGF').value) || 0;
+        const vgc = parseFloat(document.getElementById('vGC').value) || 0;
+
+        // Lógica Ucedo (Cruce de promedios)
+        const lamL = ((lgf/lpj) + (vgc/vpj)) / 2;
+        const lamV = ((vgf/vpj) + (lgc/lpj)) / 2;
+
+        let wL=0, dr=0, wV=0, o25=0, bS=0;
+        for(let l=0; l<=6; l++) {
+            for(let v=0; v<=6; v++) {
+                let p = pois(lamL, l) * pois(lamV, v);
+                if(l>v) wL+=p; else if(l==v) dr+=p; else wV+=p;
+                if(l+v > 2.5) o25+=p;
+                if(l>0 && v>0) bS+=p;
+            }
+        }
+
+        const t = wL+dr+wV;
+        const cols = { g: '#00ff88', y: '#ffcc00', r: '#ff0044', b: '#0088ff', p: '#7a00ff' };
+
+        document.getElementById('row1x2').innerHTML = draw((wL/t)*100,'G. LOCAL',cols.g)+draw((dr/t)*100,'EMPATE',cols.y)+draw((wV/t)*100,'G. VISITA',cols.r);
+        document.getElementById('rowGoles').innerHTML = draw(o25*100,'OVER 2.5',cols.b)+draw((1-o25)*100,'UNDER 2.5',cols.p);
+        document.getElementById('rowBTTS').innerHTML = draw(bS*100,'BTTS SÍ',cols.g)+draw((1-bS)*100,'BTTS NO',cols.r);
+
+        // IA y Recomendación
+        document.getElementById('iaTxt').innerHTML = `Analizando el ataque local (${lamL.toFixed(2)}) vs defensa visitante. El cruce de promedios sugiere un partido ${o25 > 0.5 ? 'abierto con tendencia a goles.' : 'cerrado con pocos espacios.'}`;
+        
+        let bets = [
+            {n:'GANA LOCAL', p:(wL/t)*100}, {n:'GANA VISITA', p:(wV/t)*100},
+            {n:'OVER 2.5', p:o25*100}, {n:'UNDER 2.5', p:(1-o25)*100}, {n:'BTTS SÍ', p:bS*100}
+        ].sort((a,b) => b.p - a.p);
+        
+        document.getElementById('iaBet').innerText = `RECOMENDACIÓN: ${bets[0].n} (${bets[0].p.toFixed(0)}%)`;
+        document.getElementById('res').style.display = 'block';
+    }
+</script>
+</body>
+</html>
